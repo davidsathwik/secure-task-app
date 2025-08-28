@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Your Tasks{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Hello, {{ user.username }}</h1>
+  <form class="d-flex" action="{{ url_for('main.create_task') }}" method="post">
+    <input name="title" class="form-control me-2" placeholder="New task title" />
+    <button class="btn btn-primary">Add</button>
+  </form>
+</div>
+
+{% if tasks %}
+  <ul class="list-group">
+    {% for t in tasks %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <form style="display:inline" action="{{ url_for('main.toggle', task_id=t.id) }}" method="get">
+            <button class="btn btn-sm btn-outline-secondary me-2">{{ '✓' if t.completed else '○' }}</button>
+          </form>
+          <strong {% if t.completed %}class="text-decoration-line-through"{% endif %}>{{ t.title }}</strong>
+          <div class="small text-muted">{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+        <form action="{{ url_for('main.delete', task_id=t.id) }}" method="post">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">No tasks yet — add one above.</p>
+{% endif %}
+{% endblock %}
